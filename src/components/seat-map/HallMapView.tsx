@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeftRight,
@@ -21,9 +21,22 @@ import { CollectFeeModal } from "@/components/modals/CollectFeeModal";
 import { ReceiptModal } from "@/components/modals/ReceiptModal";
 import { en } from "@/i18n/en";
 
-interface PopoverData {
-  info: ComputedSeatInfo;
-  rect: DOMRect;
+// Isolated hover/focus pub-sub so hovering across seats NEVER re-renders the 72-seat grid or shifts layout (0.000 CLS)
+let hoveredSeatRef: ComputedSeatInfo | null = null;
+const hoverListeners = new Set<() => void>();
+function setHoveredSeat(info: ComputedSeatInfo | null) {
+  if (hoveredSeatRef?.seat.id === info?.seat.id && hoveredSeatRef?.state === info?.state) return;
+  hoveredSeatRef = info;
+  for (const cb of hoverListeners) cb();
+}
+function subscribeHover(cb: () => void) {
+  hoverListeners.add(cb);
+  return () => {
+    hoverListeners.delete(cb);
+  };
+}
+function getHoveredSeatSnapshot() {
+  return hoveredSeatRef;
 }
 
 /** Clean architectural door with swing arc placed right beside Seat 1 */
@@ -115,63 +128,61 @@ function DeskStrip({
   );
 }
 
-function SeatHoverPopover({ data }: { data: PopoverData | null }) {
-  if (!data) return null;
-  const { info, rect } = data;
-  const meta = SEAT_STATE_META[info.state];
-  const width = 244;
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
-  const left = Math.min(Math.max(12, rect.left + rect.width / 2 - width / 2), vw - width - 12);
-  const showAbove = rect.top > 180;
-  const top = showAbove ? rect.top - 10 : rect.bottom + 10;
+/** Fixed-height Live Seat Inspector Strip — zero floating popovers, zero layout shift, zero grid re-renders */
+function SeatInspectorBar({ defaultHint }: { defaultHint: string }) {
+  const info = useSyncExternalStore(subscribeHover, getHoveredSeatSnapshot, () => null);
+  const meta = info ? SEAT_STATE_META[info.state] : null;
 
   return (
     <div
-      className="no-print pointer-events-none fixed z-[60] hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl md:block dark:border-slate-700 dark:bg-slate-900"
-      style={{
-        width,
-        left,
-        top,
-        transform: showAbove ? "translateY(-100%)" : "none",
-      }}
+      style={{ contain: "layout style" }}
+      className="mt-3 hidden h-10 items-center justify-between gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs md:flex dark:border-slate-800 dark:bg-slate-950/70"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-slate-950 dark:text-white">
-          Seat {info.seat.displayLabel} · Row {info.seat.row}
-        </span>
-        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${meta.pillBg}`}>
-          {meta.label}
-        </span>
-      </div>
-
-      {info.student && info.allotment ? (
-        <div className="mt-2 space-y-1 border-t border-slate-100 pt-2 text-xs dark:border-slate-800">
-          <div className="flex items-center justify-between gap-2">
-            <p className="truncate font-semibold text-slate-950 dark:text-white">{info.student.name}</p>
+      {info && meta ? (
+        <>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${meta.pillBg}`}>
+              {meta.label}
+            </span>
+            <span className="shrink-0 font-bold tabular-nums text-slate-950 dark:text-white">
+              Seat {info.seat.displayLabel} · Row {info.seat.row}
+            </span>
+            {info.student ? (
+              <span className="truncate font-medium text-slate-700 dark:text-slate-300">
+                {info.student.name} · {info.student.mobile} · {info.student.exam}
+              </span>
+            ) : info.state === "disabled" ? (
+              <span className="text-slate-500 dark:text-slate-400">Out of service · click to enable</span>
+            ) : (
+              <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                Available · click to assign seat
+              </span>
+            )}
             {info.isPresentNow && (
-              <span className="shrink-0 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                In
+              <span className="shrink-0 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                Inside Now
               </span>
             )}
           </div>
-          <p className="text-slate-500 dark:text-slate-400">
-            {info.student.mobile} · {info.student.exam}
-          </p>
-          <div className="flex items-center justify-between pt-1 text-[11px] font-medium">
-            <span className="text-slate-500 dark:text-slate-400">
-              Until {formatShortDate(info.allotment.paidUntil)}
-            </span>
-            <span className={info.balanceDue > 0 ? "font-bold text-rose-600 dark:text-rose-400" : "font-semibold text-emerald-700 dark:text-emerald-400"}>
-              {info.balanceDue > 0 ? `${formatINR(info.balanceDue)} due` : "Paid"}
-            </span>
-          </div>
-        </div>
-      ) : info.state === "disabled" ? (
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Out of service · click to enable</p>
+          {info.allotment && (
+            <div className="flex shrink-0 items-center gap-3 tabular-nums">
+              <span className="text-slate-500 dark:text-slate-400">
+                Until {formatShortDate(info.allotment.paidUntil)}
+              </span>
+              <span
+                className={
+                  info.balanceDue > 0
+                    ? "font-bold text-rose-600 dark:text-rose-400"
+                    : "font-semibold text-emerald-700 dark:text-emerald-400"
+                }
+              >
+                {info.balanceDue > 0 ? `${formatINR(info.balanceDue)} due` : "Paid"}
+              </span>
+            </div>
+          )}
+        </>
       ) : (
-        <p className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-          Available · click to assign
-        </p>
+        <span className="truncate text-slate-500 dark:text-slate-400">{defaultHint}</span>
       )}
     </div>
   );
@@ -195,7 +206,7 @@ const SeatTile = React.memo(function SeatTile({
   dimmed: boolean;
   gridPos?: string;
   onClick: () => void;
-  onHover: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onHover: () => void;
   onLeave: () => void;
 }) {
   const meta = SEAT_STATE_META[info.state];
@@ -215,14 +226,16 @@ const SeatTile = React.memo(function SeatTile({
       onClick={onClick}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
+      onFocus={onHover}
+      onBlur={onLeave}
       style={{ contain: "layout style" }}
-      className={`group relative flex flex-col items-center justify-between overflow-hidden text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[background-color,border-color,box-shadow,opacity] duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${shape} ${
+      className={`group relative flex flex-col items-center justify-between overflow-hidden text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[background-color,border-color,opacity] duration-150 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${shape} ${
         zoom
           ? "h-[78px] w-[70px] shrink-0 px-1.5 py-2"
           : "h-[68px] w-full min-w-0 px-0.5 py-2 md:h-[64px] 2xl:h-[74px]"
       } ${meta.bg} ${meta.border} ${meta.text} ${
-        highlighted ? "z-10 shadow-lg ring-2 ring-indigo-600 ring-offset-1 dark:ring-offset-slate-900" : ""
-      } ${dimmed ? "opacity-20" : "hover:z-10 hover:shadow-md hover:ring-2 hover:ring-indigo-500/70"}`}
+        highlighted ? "ring-2 ring-inset ring-indigo-600" : ""
+      } ${dimmed ? "opacity-20" : "hover:ring-2 hover:ring-inset hover:ring-indigo-500/80"}`}
       aria-label={`Seat ${info.seat.displayLabel} ${meta.label}${info.student ? ` - ${info.student.name}` : ""}`}
     >
       {/* Absolute 4px top accent bar — never changes border width or shifts inner layout */}
@@ -278,7 +291,6 @@ export function HallMapView() {
   const [searchQuery, setSearchQuery] = useState(focusParam);
   const [zoom, setZoom] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState(false);
-  const [popover, setPopover] = useState<PopoverData | null>(null);
 
   const [assignSeatTarget, setAssignSeatTarget] = useState<Seat | null>(null);
   const [drawerSeatId, setDrawerSeatId] = useState<string | null>(null);
@@ -343,7 +355,7 @@ export function HallMapView() {
   };
 
   const handleSeatClick = (info: ComputedSeatInfo) => {
-    setPopover(null);
+    setHoveredSeat(null);
     if (info.state === "available") setAssignSeatTarget(info.seat);
     else setDrawerSeatId(info.seat.id);
   };
@@ -389,8 +401,8 @@ export function HallMapView() {
             dimmed={dimmed}
             gridPos={`${rowIdx}-${colIdx}`}
             onClick={() => handleSeatClick(info)}
-            onHover={(e) => setPopover({ info, rect: e.currentTarget.getBoundingClientRect() })}
-            onLeave={() => setPopover(null)}
+            onHover={() => setHoveredSeat(info)}
+            onLeave={() => setHoveredSeat(null)}
           />
         );
       })}
@@ -433,8 +445,8 @@ export function HallMapView() {
               highlighted={highlighted}
               dimmed={dimmed}
               onClick={() => handleSeatClick(info)}
-              onHover={(e) => setPopover({ info, rect: e.currentTarget.getBoundingClientRect() })}
-              onLeave={() => setPopover(null)}
+              onHover={() => setHoveredSeat(info)}
+              onLeave={() => setHoveredSeat(null)}
             />
           );
         })}
@@ -693,8 +705,15 @@ export function HallMapView() {
           </div>
         )}
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <span>Use Arrow Keys + Enter to move across seats · Click {flipHorizontal ? "18 → 1" : "1 → 18"} to flip entrance side.</span>
+        {/* Fixed-height Live Seat Inspector Strip (0.000 CLS on hover & keyboard focus) */}
+        <SeatInspectorBar
+          defaultHint={`Hover or focus any seat with Arrow Keys to preview student & fee status · Click ${
+            flipHorizontal ? "18 → 1" : "1 → 18"
+          } to flip entrance side.`}
+        />
+
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 md:hidden dark:text-slate-400">
+          <span>Tap any seat to assign or manage.</span>
           {state.role === "owner" && counts.disabled > 0 && (
             <button
               type="button"
@@ -706,8 +725,6 @@ export function HallMapView() {
           )}
         </div>
       </div>
-
-      <SeatHoverPopover data={popover} />
 
       <AssignSeatModal
         open={Boolean(assignSeatTarget)}

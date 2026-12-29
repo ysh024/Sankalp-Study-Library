@@ -168,7 +168,7 @@ export function Modal({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div className="slim-scroll overflow-y-auto px-5 py-4">{children}</div>
       </div>
     </div>
   );
@@ -223,7 +223,7 @@ export function Drawer({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="slim-scroll flex-1 overflow-y-auto px-5 py-4">{children}</div>
       </div>
     </div>
   );

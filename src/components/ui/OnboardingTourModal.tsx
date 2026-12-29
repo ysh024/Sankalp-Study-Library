@@ -281,7 +281,7 @@ function OnboardingTourInner() {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="slim-scroll flex-1 overflow-y-auto px-5 py-5 sm:px-6">
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {step.summary}
           </p>

@@ -105,12 +105,12 @@ export function EditStudentModal({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
   const labelClass = "mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300";
 
   return (
-    <Modal open={open} onClose={onClose} title="Edit Student Profile" subtitle={`ID: ${student.id}`}>
-      <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+    <Modal open={open} onClose={onClose} title="Edit Student Profile" subtitle={`ID: ${student.id}`} maxWidth="max-w-xl">
+      <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label className={labelClass}>Full Name *</label>
@@ -169,14 +169,25 @@ export function EditStudentModal({
           </div>
         </div>
 
-        <div>
-          <label className={labelClass}>Address / Area</label>
-          <input
-            type="text"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            className={inputClass}
-          />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label className={labelClass}>Address / Area</label>
+            <input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Notes</label>
+            <input
+              type="text"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              className={inputClass}
+            />
+          </div>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/70">
@@ -206,16 +217,6 @@ export function EditStudentModal({
               />
             )}
           </div>
-        </div>
-
-        <div>
-          <label className={labelClass}>Notes</label>
-          <input
-            type="text"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className={inputClass}
-          />
         </div>
 
         {error && (

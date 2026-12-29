@@ -202,7 +202,7 @@ export function AssignSeatModal({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
   const labelClass = "mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300";
 
   return (
@@ -211,7 +211,7 @@ export function AssignSeatModal({
       onClose={onClose}
       title={`Assign Seat ${seat.displayLabel}`}
       subtitle={`Row ${seat.row} · ${shift.name} · Base ${formatINR(shift.monthlyFee)}/mo`}
-      maxWidth="max-w-xl"
+      maxWidth="max-w-2xl"
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {waitingMatches.length > 0 && (
@@ -286,7 +286,7 @@ export function AssignSeatModal({
               placeholder="Search student by name, mobile, or exam..."
               className={inputClass}
             />
-            <div className="max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-700">
+            <div className="slim-scroll max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-700">
               {eligibleStudents.length === 0 ? (
                 <p className="p-3 text-center text-xs text-slate-500 dark:text-slate-400">
                   No unassigned students yet — switch to &ldquo;+ New Student&rdquo; above.

@@ -104,7 +104,7 @@ export function AddStudentModal({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
   const labelClass = "mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300";
 
   return (
@@ -113,8 +113,9 @@ export function AddStudentModal({
       onClose={handleClose}
       title={defaultStatus === "waiting" ? "Add to Waiting List" : "Add New Student"}
       subtitle="Enter student contact details. Full Aadhaar numbers are never stored."
+      maxWidth="max-w-xl"
     >
-      <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-3" noValidate>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label className={labelClass}>Full Name *</label>
@@ -176,15 +177,30 @@ export function AddStudentModal({
           </div>
         </div>
 
-        <div>
-          <label className={labelClass}>Address / Area</label>
-          <input
-            type="text"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder="Locality / city"
-            className={inputClass}
-          />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label className={labelClass}>Address / Area</label>
+            <input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="Locality / city"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Notes (optional)</label>
+            <input
+              type="text"
+              value={notes}
+              onChange={(e) => {
+                setNotes(e.target.value);
+                setError("");
+              }}
+              placeholder="Seat preference or remarks"
+              className={inputClass}
+            />
+          </div>
         </div>
 
         {defaultStatus === "waiting" && (
@@ -205,68 +221,48 @@ export function AddStudentModal({
           </div>
         )}
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/70">
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-            <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-            Optional ID Proof (Privacy Safe)
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              Optional ID Proof
+            </span>
+            <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+              Last 4 digits only
+            </span>
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Document Type
-              </label>
-              <CustomSelect
-                value={idProofType}
-                onChange={(v) => {
-                  setIdProofType(v as IdProofType);
+            <CustomSelect
+              value={idProofType}
+              onChange={(v) => {
+                setIdProofType(v as IdProofType);
+                setError("");
+              }}
+              options={[
+                { value: "none", label: "Not needed" },
+                { value: "aadhaar_last4", label: "Aadhaar (last 4 digits)" },
+                { value: "student_id", label: "College / Student ID" },
+                { value: "voter_id", label: "Voter ID" },
+                { value: "driving_license", label: "Driving License" },
+                { value: "pan", label: "PAN Card" },
+              ]}
+              ariaLabel="Document Type"
+            />
+            {idProofType !== "none" && (
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={12}
+                value={idProofLast4}
+                onChange={(e) => {
+                  setIdProofLast4(e.target.value);
                   setError("");
                 }}
-                options={[
-                  { value: "none", label: "Not needed" },
-                  { value: "aadhaar_last4", label: "Aadhaar (last 4 digits only)" },
-                  { value: "student_id", label: "College / Student ID" },
-                  { value: "voter_id", label: "Voter ID" },
-                  { value: "driving_license", label: "Driving License" },
-                  { value: "pan", label: "PAN Card" },
-                ]}
-                ariaLabel="Document Type"
+                placeholder="Last 4 digits (e.g. 4829)"
+                className={`${inputClass} tabular-nums`}
               />
-            </div>
-            {idProofType !== "none" && (
-              <div>
-                <label className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  Last 4 Digits Only
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={12}
-                  value={idProofLast4}
-                  onChange={(e) => {
-                    setIdProofLast4(e.target.value);
-                    setError("");
-                  }}
-                  placeholder="e.g. 4829"
-                  className={`${inputClass} tabular-nums`}
-                />
-              </div>
             )}
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">{en.students.aadhaarGuard}</p>
-        </div>
-
-        <div>
-          <label className={labelClass}>Notes (optional)</label>
-          <input
-            type="text"
-            value={notes}
-            onChange={(e) => {
-              setNotes(e.target.value);
-              setError("");
-            }}
-            placeholder="Seat preference or remarks"
-            className={inputClass}
-          />
         </div>
 
         {error && (

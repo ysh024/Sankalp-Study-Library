@@ -177,7 +177,7 @@ export function ImportStudentsModal({
               )}
             </div>
 
-            <div className="max-h-56 overflow-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <div className="slim-scroll max-h-56 overflow-auto rounded-xl border border-slate-200 dark:border-slate-700">
               <table className="w-full text-left text-xs">
                 <thead className="sticky top-0 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                   <tr>

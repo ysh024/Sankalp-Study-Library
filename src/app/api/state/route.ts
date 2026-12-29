@@ -1,10 +1,12 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getSql, isDatabaseConfigured } from "@/lib/db/neon";
 import { fetchFullLibraryState } from "@/lib/db/repository";
 import { getSessionFromCookieHeader } from "@/lib/auth/session";
 import { getTodayISO } from "@/lib/format";
 
 export async function GET(request: Request) {
+  await connection();
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ mode: "mock", state: null }, { status: 200 });
   }

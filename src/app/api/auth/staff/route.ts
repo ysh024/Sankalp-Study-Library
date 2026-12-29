@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { getSql, isDatabaseConfigured } from "@/lib/db/neon";
 import { getSessionFromCookieHeader, hashPassword } from "@/lib/auth/session";
 
@@ -13,6 +13,8 @@ async function requireActiveOwner(request: Request) {
 }
 
 export async function GET(request: Request) {
+  await connection();
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ owner: null, staff: null });
   }

@@ -7,6 +7,7 @@ import {
   BarChart3,
   BookOpen,
   CalendarCheck,
+  Compass,
   Grid3X3,
   IndianRupee,
   LayoutDashboard,
@@ -28,6 +29,7 @@ import {
 import { useLibraryStore } from "@/lib/data/store";
 import { getPresentStudentIds } from "@/lib/domain/rules";
 import { QuickJumpModal } from "@/components/ui/QuickJumpModal";
+import { OnboardingTourModal, openOnboardingTour } from "@/components/ui/OnboardingTourModal";
 import { en } from "@/i18n/en";
 
 const NAV_ITEMS = [
@@ -428,6 +430,17 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
               </button>
             )}
 
+            {/* Replay First-Visit Tutorial / Roadmap Button (available anytime) */}
+            <button
+              type="button"
+              onClick={openOnboardingTour}
+              className="hidden h-8 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100 sm:inline-flex dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+              title="Open Quick Tour & Setup Roadmap"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              <span>Tour</span>
+            </button>
+
             {/* Light / Dark Mode Toggle (hydration-safe icon) */}
             <button
               type="button"
@@ -502,6 +515,18 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
                 {en.nav.settings}
               </Link>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openOnboardingTour();
+              }}
+              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+            >
+              <Compass className="h-3.5 w-3.5" />
+              Quick Tour &amp; Roadmap
+            </button>
 
             {isMock ? (
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -611,6 +636,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
       </Suspense>
 
       <QuickJumpModal open={quickOpen} onClose={() => setQuickOpen(false)} />
+      <OnboardingTourModal />
     </div>
   );
 }

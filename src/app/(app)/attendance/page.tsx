@@ -41,7 +41,7 @@ export default function AttendancePage() {
           (r.seat?.displayLabel.toLowerCase().includes(q) ?? false)
         );
       })
-      .sort((a, b) => Number(b.isPresent) - Number(a.isPresent) || a.student.name.localeCompare(b.student.name));
+      .sort((a, b) => a.student.name.localeCompare(b.student.name));
   }, [state, todayISO, presentIds, search]);
 
   const longAbsentCount = rows.filter(
@@ -104,27 +104,40 @@ export default function AttendancePage() {
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {rows.map(({ student, seat, isPresent, lastVisit, daysAbsent }) => (
-              <div key={student.id} className="flex items-center justify-between gap-3 py-2.5">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{student.name}</p>
+              <div
+                key={student.id}
+                style={{ contain: "layout style" }}
+                className={`flex min-h-[64px] items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors ${
+                  isPresent ? "bg-emerald-50/50 dark:bg-emerald-950/20" : ""
+                }`}
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 overflow-hidden">
+                    <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                      {student.name}
+                    </p>
                     {seat && (
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         Seat {seat.displayLabel}
                       </span>
                     )}
-                    {isPresent && (
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-                        Inside
-                      </span>
-                    )}
-                    {!isPresent && daysAbsent !== null && daysAbsent >= state.settings.absenceAlertDays && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
-                        {daysAbsent}d absent
-                      </span>
-                    )}
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold transition-opacity ${
+                        isPresent
+                          ? "bg-emerald-100 text-emerald-800 opacity-100 dark:bg-emerald-950 dark:text-emerald-300"
+                          : daysAbsent !== null && daysAbsent >= state.settings.absenceAlertDays
+                            ? "bg-amber-100 text-amber-900 opacity-100 dark:bg-amber-950 dark:text-amber-300"
+                            : "pointer-events-none opacity-0"
+                      }`}
+                    >
+                      {isPresent
+                        ? "Inside"
+                        : daysAbsent !== null && daysAbsent >= state.settings.absenceAlertDays
+                          ? `${daysAbsent}d absent`
+                          : "—"}
+                    </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 truncate text-xs tabular-nums text-slate-500 dark:text-slate-400">
                     {isPresent && lastVisit
                       ? `In at ${formatTimeOnlyIST(lastVisit)}`
                       : daysAbsent === 0
@@ -137,10 +150,10 @@ export default function AttendancePage() {
                 <button
                   type="button"
                   onClick={() => toggleAttendance(student.id, "manual")}
-                  className={`w-24 shrink-0 rounded-xl py-2 text-center text-xs font-bold transition ${
+                  className={`h-9 w-24 shrink-0 rounded-xl border-2 text-center text-xs font-bold transition-colors ${
                     isPresent
-                      ? "border-2 border-amber-500 bg-amber-400 text-slate-950 hover:bg-amber-300"
-                      : "bg-emerald-600 text-white hover:bg-emerald-700"
+                      ? "border-amber-500 bg-amber-400 text-slate-950 hover:bg-amber-300"
+                      : "border-emerald-600 bg-emerald-600 text-white hover:border-emerald-700 hover:bg-emerald-700"
                   }`}
                 >
                   {isPresent ? en.attendance.checkOut : en.attendance.checkIn}

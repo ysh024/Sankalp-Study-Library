@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #eef2f6;
+  --foreground: #0b1220;
+  --surface: #ffffff;
+  --border-strong: #cbd5e1;
+  --accent: #4f46e5;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #070b14;
+  --foreground: #f1f5f9;
+  --surface: #0f172a;
+  --border-strong: #334155;
+  --accent: #6366f1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #e2e8f0;
+}
+
+html.dark {
+  scrollbar-color: #334155 #070b14;
+}
+
+/* Sleek global scrollbars matching active light/dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+  border: 2px solid #e2e8f0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #070b14;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #070b14;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pre-paint sidebar collapse width to prevent hydration layout shift */
+aside[data-sidebar="main"] {
+  width: 14rem;
+}
+html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
+  width: 4rem;
+}
+
+/* Realistic sleek office desk laminate surface */
+.desk-surface {
+  background-color: #d6b892;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(180, 140, 95, 0.08) 50%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  border-color: #a9825a;
+}
+
+.dark .desk-surface {
+  background-color: #4b3928;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 224, 185, 0.08) 0%,
+    rgba(18, 12, 6, 0.18) 50%,
+    rgba(255, 224, 185, 0.05) 100%
+  );
+  border-color: #6b523b;
+}
+
+.seat-disabled-hatch {
+  background-color: #e2e8f0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(100, 116, 139, 0.14),
+    rgba(100, 116, 139, 0.14) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+.dark .seat-disabled-hatch {
+  background-color: #1e293b;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.12),
+    rgba(148, 163, 184, 0.12) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hall-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.hall-scroll::-webkit-scrollbar-track {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark .hall-scroll::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.hall-scroll::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 9999px;
+}
+
+/* Crisp black-and-white print receipt (works even when app is in Dark Mode!) */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-receipt-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    max-width: 148mm !important;
+    box-shadow: none !important;
+    border: 1.5px solid #000000 !important;
+    border-radius: 8px !important;
+  }
+
+  .print-receipt-root * {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #94a3b8 !important;
+  }
+}

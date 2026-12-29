@@ -59,28 +59,30 @@ export default function AttendancePage() {
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{en.attendance.subtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
         <StatCard
           label={en.attendance.presentNow}
           value={presentIds.size}
-          subtext="Currently checked in"
+          subtext="Checked in"
           icon={CheckCircle2}
           tone="emerald"
         />
         <StatCard
           label={en.attendance.todayVisitors}
           value={todayVisitorIds.size}
-          subtext="Unique students today"
+          subtext="Visited today"
           icon={CalendarCheck}
           tone="blue"
         />
-        <StatCard
-          label={`Absent ${state.settings.absenceAlertDays}+ days`}
-          value={longAbsentCount}
-          subtext="May need a follow-up call"
-          icon={ShieldCheck}
-          tone="amber"
-        />
+        <div className="col-span-2 sm:col-span-1">
+          <StatCard
+            label={`Absent ${state.settings.absenceAlertDays}+ days`}
+            value={longAbsentCount}
+            subtext="May need a follow-up call"
+            icon={ShieldCheck}
+            tone="amber"
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
@@ -153,7 +155,7 @@ export default function AttendancePage() {
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold">{en.attendance.gateQrTitle}</h2>
             <span className="rounded-full bg-indigo-500 px-2.5 py-0.5 text-[10px] font-bold text-white">
-              Phase 4 Preview
+              Gate Pass
             </span>
           </div>
           <p className="mt-1.5 text-xs font-medium text-slate-300">{en.attendance.gateQrDesc}</p>

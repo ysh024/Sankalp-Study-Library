@@ -129,11 +129,11 @@ export default function FeesPage() {
       </div>
 
       {/* Daily Collection & Pending Strip */}
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
         <StatCard
           label="Collected Today"
           value={formatINR(collectedToday)}
-          subtext="Cash + UPI logged today"
+          subtext="Cash + UPI today"
           icon={IndianRupee}
           tone="emerald"
           masked={!isOwner}
@@ -141,19 +141,21 @@ export default function FeesPage() {
         <StatCard
           label="Total Overdue"
           value={formatINR(overdueTotal)}
-          subtext={`${overdueList.length} overdue accounts`}
+          subtext={`${overdueList.length} overdue`}
           icon={Clock}
           tone="rose"
           masked={!isOwner}
         />
-        <StatCard
-          label={`Due Next ${state.settings.dueWarningDays}d`}
-          value={formatINR(dueSoonTotal)}
-          subtext={`${dueSoonList.length} upcoming renewals`}
-          icon={CheckCircle2}
-          tone="amber"
-          masked={!isOwner}
-        />
+        <div className="col-span-2 sm:col-span-1">
+          <StatCard
+            label={`Due Next ${state.settings.dueWarningDays}d`}
+            value={formatINR(dueSoonTotal)}
+            subtext={`${dueSoonList.length} upcoming renewals`}
+            icon={CheckCircle2}
+            tone="amber"
+            masked={!isOwner}
+          />
+        </div>
       </div>
 
       {/* 14-Day Upcoming Fee Renewal Calendar Strip */}
@@ -207,25 +209,25 @@ export default function FeesPage() {
 
       {/* Tabs + Search */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-xl border-2 border-slate-300 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
+        <div className="grid w-full grid-cols-3 rounded-xl border-2 border-slate-300 bg-white p-1 sm:inline-flex sm:w-auto dark:border-slate-700 dark:bg-slate-900">
           {(
             [
               ["overdue", en.fees.tabs.overdue, overdueList.length],
               ["due", en.fees.tabs.dueSoon, dueSoonList.length],
-              ["payments", en.fees.tabs.payments, state.payments.length],
+              ["payments", "Payments", state.payments.length],
             ] as const
           ).map(([key, label, count]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                 tab === key
                   ? "bg-slate-950 text-white dark:bg-indigo-600"
                   : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`}
             >
-              {label} <span className="ml-1 opacity-75 tabular-nums">{count}</span>
+              {label} <span className="ml-0.5 opacity-75 tabular-nums">{count}</span>
             </button>
           ))}
         </div>
@@ -246,9 +248,57 @@ export default function FeesPage() {
         filteredPayments.length === 0 ? (
           <EmptyState title={en.fees.noPayments} />
         ) : (
-          <div className="min-h-[420px] overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] table-fixed text-left text-sm">
+          <>
+            {/* Mobile Payment Cards (< md) */}
+            <div className="space-y-2.5 md:hidden">
+              {filteredPayments.map((p) => {
+                const stu = studentById.get(p.studentId);
+                return (
+                  <div
+                    key={p.id}
+                    className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                          {p.receiptNo} · {p.mode.toUpperCase()}
+                        </p>
+                        {stu ? (
+                          <Link
+                            href={`/students/${stu.id}`}
+                            className="mt-0.5 block truncate text-sm font-bold text-slate-950 hover:text-indigo-600 dark:text-white"
+                          >
+                            {stu.name}
+                          </Link>
+                        ) : (
+                          <span className="text-sm font-bold text-slate-900 dark:text-white">—</span>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-sm font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">
+                        {formatINR(p.amount)}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                      <span className="truncate">
+                        {formatShortDate(p.periodStart)} – {formatShortDate(p.periodEnd)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setReceiptPayment(p)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                      >
+                        <Receipt className="h-3.5 w-3.5" /> Receipt
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden min-h-[420px] overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm md:block dark:border-slate-700 dark:bg-slate-900">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] table-fixed text-left text-sm">
                 <thead className="border-b-2 border-slate-200 bg-slate-950 text-xs font-bold uppercase tracking-wide text-slate-100 dark:border-slate-800">
                   <tr>
                     <th className="px-4 py-3">Receipt</th>
@@ -310,10 +360,11 @@ export default function FeesPage() {
                       </tr>
                     );
                   })}
-                </tbody>
-              </table>
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          </>
         )
       ) : activeList.length === 0 ? (
         <EmptyState title={en.fees.noPending} />
@@ -380,21 +431,21 @@ export default function FeesPage() {
                     </span>
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="grid shrink-0 grid-cols-2 items-center gap-2 sm:flex">
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => markReminded(allotment.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-white px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:bg-slate-950 dark:text-emerald-400 dark:hover:bg-emerald-950/60"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-600 bg-white px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-50 dark:bg-slate-950 dark:text-emerald-400 dark:hover:bg-emerald-950/60"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                     {en.fees.whatsappRemind}
                   </a>
                   <button
                     type="button"
                     onClick={() => setCollectTarget(allotment)}
-                    className="rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+                    className="rounded-xl bg-slate-950 px-3.5 py-2 text-center text-xs font-bold text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
                   >
                     {en.fees.collectFee}
                   </button>

@@ -80,10 +80,10 @@ export default function DashboardPage() {
       state.allotments.filter((a) => a.endDate === null).map((a) => a.seatId)
     );
     const rows: Array<{ row: RowLetter; label: string }> = [
-      { row: "A", label: "Wall 1" },
-      { row: "B", label: "Partition" },
-      { row: "C", label: "Partition" },
-      { row: "D", label: "Wall 2" },
+      { row: "A", label: "Entry · Door" },
+      { row: "B", label: "Middle Desk" },
+      { row: "C", label: "Middle Desk" },
+      { row: "D", label: "Back Wall" },
     ];
     return rows.map(({ row, label }) => {
       const rowSeats = state.seats.filter((s) => s.row === row && s.isActive);
@@ -162,20 +162,20 @@ export default function DashboardPage() {
             {state.settings.libraryName} · {en.dashboard.subtitle}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() => setAddStudentOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:py-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
-            <UserPlus className="h-4 w-4" />
+            <UserPlus className="h-4 w-4 shrink-0" />
             {en.dashboard.addStudent}
           </button>
           <Link
             href="/map"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-500"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-500 sm:py-2"
           >
-            <Grid3X3 className="h-4 w-4" />
+            <Grid3X3 className="h-4 w-4 shrink-0" />
             {en.dashboard.openMap}
           </Link>
         </div>

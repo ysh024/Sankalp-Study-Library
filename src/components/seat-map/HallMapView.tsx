@@ -219,7 +219,7 @@ const SeatTile = React.memo(function SeatTile({
       className={`group relative flex flex-col items-center justify-between overflow-hidden text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[background-color,border-color,box-shadow,opacity] duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${shape} ${
         zoom
           ? "h-[78px] w-[70px] shrink-0 px-1.5 py-2"
-          : "h-[64px] w-full min-w-0 px-0.5 py-2 2xl:h-[74px]"
+          : "h-[68px] w-full min-w-0 px-0.5 py-2 md:h-[64px] 2xl:h-[74px]"
       } ${meta.bg} ${meta.border} ${meta.text} ${
         highlighted ? "z-10 shadow-lg ring-2 ring-indigo-600 ring-offset-1 dark:ring-offset-slate-900" : ""
       } ${dimmed ? "opacity-20" : "hover:z-10 hover:shadow-md hover:ring-2 hover:ring-indigo-500/70"}`}
@@ -242,7 +242,7 @@ const SeatTile = React.memo(function SeatTile({
 
       <span
         className={`block h-[11px] w-full truncate font-medium leading-[11px] ${meta.subtext} ${
-          zoom ? "text-[10px]" : "hidden text-[8.5px] lg:block"
+          zoom ? "text-[10px]" : "text-[8.5px] md:hidden lg:block"
         }`}
       >
         {info.student ? firstName(info.student.name) : info.state === "disabled" ? "Off" : "Open"}
@@ -501,12 +501,12 @@ export function HallMapView() {
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
+        {/* Filter Pills (single scrollable row on mobile so seats appear immediately) */}
+        <div className="hall-scroll flex flex-nowrap items-center gap-1.5 overflow-x-auto border-t border-slate-100 pb-1 pt-3 sm:flex-wrap sm:overflow-visible sm:pb-0 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setStateFilter("all")}
-            className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition ${
               stateFilter === "all"
                 ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
                 : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
@@ -522,7 +522,7 @@ export function HallMapView() {
                 key={s}
                 type="button"
                 onClick={() => setStateFilter(active ? "all" : s)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${meta.pillBg} ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${meta.pillBg} ${
                   active ? "ring-2 ring-slate-900/30 ring-offset-1 dark:ring-white/40" : "opacity-90 hover:opacity-100"
                 }`}
               >

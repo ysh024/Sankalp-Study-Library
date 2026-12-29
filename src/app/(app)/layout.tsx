@@ -11,16 +11,19 @@ import {
   IndianRupee,
   LayoutDashboard,
   LogOut,
+  Menu,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
   RefreshCw,
+  RotateCcw,
   Search,
   Settings,
   Shield,
   Sun,
   UserCheck,
   Users,
+  X,
 } from "lucide-react";
 import { useLibraryStore } from "@/lib/data/store";
 import { getPresentStudentIds } from "@/lib/domain/rules";
@@ -158,12 +161,26 @@ function MobileBottomNav() {
 
 export default function AppShellLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { state, hydrated, dbMode, authStatus, currentUser, isSyncing, syncError, logout, refreshFromServer } = useLibraryStore();
+  const {
+    state,
+    hydrated,
+    dbMode,
+    authStatus,
+    currentUser,
+    isSyncing,
+    syncError,
+    setRole,
+    resetDemoData,
+    logout,
+    refreshFromServer,
+  } = useLibraryStore();
   const theme = useSyncExternalStore(subscribeUI, getThemeSnapshot, () => "light");
   const collapsed = useSyncExternalStore(subscribeUI, getCollapsedSnapshot, () => false);
   const [quickOpen, setQuickOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const insideCount = hydrated ? getPresentStudentIds(state.attendance).size : 0;
+  const isMock = dbMode === "mock";
 
   useEffect(() => {
     if (authStatus === "needsSetup" || authStatus === "unauthenticated") {
@@ -284,17 +301,33 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
           )}
 
           <div className={`mt-2 flex items-center ${collapsed ? "flex-col gap-1" : "justify-between gap-1"}`}>
-            <button
-              type="button"
-              onClick={handleLogout}
-              title="Sign Out"
-              className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white ${
-                collapsed ? "w-full justify-center" : ""
-              }`}
-            >
-              <LogOut className="h-3.5 w-3.5 shrink-0" />
-              {!collapsed && "Sign Out"}
-            </button>
+            {isMock ? (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(en.settings.resetConfirm)) resetDemoData();
+                }}
+                title="Reset Demo Data"
+                className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-semibold text-indigo-300 transition hover:bg-white/10 hover:text-white ${
+                  collapsed ? "w-full justify-center" : ""
+                }`}
+              >
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                {!collapsed && "Reset Demo"}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Sign Out"
+                className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white ${
+                  collapsed ? "w-full justify-center" : ""
+                }`}
+              >
+                <LogOut className="h-3.5 w-3.5 shrink-0" />
+                {!collapsed && "Sign Out"}
+              </button>
+            )}
             <button
               type="button"
               onClick={toggleCollapsed}
@@ -410,32 +443,147 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
               )}
             </button>
 
-            {/* Mobile role badge + Sign out */}
+            {/* Clean Mobile Menu Button (replaces crammed header icons on phone) */}
             <button
               type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1 rounded-full bg-slate-950 px-2.5 py-1 text-[11px] font-bold text-white lg:hidden dark:bg-indigo-600"
-              title="Sign Out"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 transition hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              aria-label="Open menu"
+              aria-expanded={mobileMenuOpen}
             >
-              <LogOut className="h-3 w-3" />
-              {currentUser?.role === "staff" ? "Staff" : "Admin"}
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
-            <Link
-              href="/settings"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-              aria-label={en.nav.settings}
-            >
-              <Settings className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/reports"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-              aria-label={en.nav.reports}
-            >
-              <BarChart3 className="h-4 w-4" />
-            </Link>
           </div>
         </header>
+
+        {/* Mobile Slide-Down Sheet Menu (Reports, Settings, Role/Demo, Sync, Sign Out) */}
+        {mobileMenuOpen && (
+          <div className="no-print border-b border-slate-200 bg-white px-4 py-3 shadow-lg lg:hidden dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800">
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-slate-950 dark:text-white">
+                  {currentUser?.name ?? "Demo User"}
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+                  {state.role === "staff" ? "Staff Mode" : "Admin Mode"}
+                  {hydrated ? ` · ${insideCount} inside now` : ""}
+                </p>
+              </div>
+              {dbMode === "neon" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void refreshFromServer();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+                  Sync
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/reports"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              >
+                <BarChart3 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                {en.nav.reports}
+              </Link>
+              <Link
+                href="/settings"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              >
+                <Settings className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                {en.nav.settings}
+              </Link>
+            </div>
+
+            {isMock ? (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRole(state.role === "owner" ? "staff" : "owner");
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-indigo-500"
+                >
+                  <Shield className="h-3.5 w-3.5" />
+                  Try {state.role === "owner" ? "Staff" : "Admin"} View
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm(en.settings.resetConfirm)) resetDemoData();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset Demo
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  void handleLogout();
+                }}
+                className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-3 py-2.5 text-xs font-bold text-white dark:bg-rose-600"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Sign Out
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Interactive Client Demo Mode Banner (only shown when deployed without DATABASE_URL) */}
+        {isMock && (
+          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs text-indigo-950 sm:px-5 dark:border-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-200">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="shrink-0 rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                Live Demo
+              </span>
+              <span className="truncate font-medium">
+                Sample data saved only in your browser — click anything freely.
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <div className="inline-flex rounded-lg border border-indigo-300 bg-white p-0.5 dark:border-indigo-700 dark:bg-slate-900">
+                {(["owner", "staff"] as const).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setRole(r)}
+                    className={`rounded-md px-2 py-0.5 text-[10px] font-bold capitalize transition ${
+                      state.role === r
+                        ? "bg-indigo-600 text-white"
+                        : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    {r === "owner" ? "Admin" : "Staff"}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(en.settings.resetConfirm)) resetDemoData();
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-indigo-300 bg-white px-2 py-1 text-[10px] font-bold text-indigo-800 hover:bg-indigo-100 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-300 dark:hover:bg-slate-800"
+              >
+                <RotateCcw className="h-3 w-3" /> Reset
+              </button>
+            </div>
+          </div>
+        )}
 
         <main className="mx-auto w-full max-w-[1640px] flex-1 px-3.5 pb-24 pt-4 sm:px-5 lg:pb-10">
           {syncError && (

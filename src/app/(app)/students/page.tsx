@@ -7,6 +7,7 @@ import { useLibraryStore } from "@/lib/data/store";
 import { buildWhatsAppReminderUrl, getAllotmentBalanceDue } from "@/lib/domain/rules";
 import { diffDaysISO, formatINR, formatShortDate } from "@/lib/format";
 import { EmptyState } from "@/components/ui/primitives";
+import { Pagination } from "@/components/ui/Pagination";
 import { AddStudentModal } from "@/components/modals/AddStudentModal";
 import { ImportStudentsModal } from "@/components/modals/ImportStudentsModal";
 import type { Allotment } from "@/types";
@@ -16,6 +17,7 @@ export default function StudentsPage() {
   const { state, todayISO, removeFromWaitingList } = useLibraryStore();
   const [tab, setTab] = useState<"active" | "waiting" | "inactive">("active");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [addOpen, setAddOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
 
@@ -80,6 +82,11 @@ export default function StudentsPage() {
     inactive: state.students.filter((s) => s.status === "inactive").length,
   };
 
+  const PAGE_SIZE = 20;
+  const totalStudentPages = Math.max(1, Math.ceil(filteredStudents.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalStudentPages);
+  const pagedStudents = filteredStudents.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -120,7 +127,10 @@ export default function StudentsPage() {
             <button
               key={key}
               type="button"
-              onClick={() => setTab(key)}
+              onClick={() => {
+                setTab(key);
+                setPage(1);
+              }}
               className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                 tab === key
                   ? "bg-slate-950 text-white dark:bg-indigo-600"
@@ -138,7 +148,10 @@ export default function StudentsPage() {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder={en.students.searchPlaceholder}
             className="w-full rounded-xl border-2 border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
           />
@@ -210,7 +223,7 @@ export default function StudentsPage() {
         <>
           {/* Mobile Student Cards (< md) — zero horizontal scroll! */}
           <div className="space-y-2.5 md:hidden">
-            {filteredStudents.map((stu) => {
+            {pagedStudents.map((stu) => {
               const alots = activeAllotmentsByStudent.get(stu.id) ?? [];
               const primary = alots[0];
               const primarySeat = primary ? seatById.get(primary.seatId) : null;
@@ -311,7 +324,7 @@ export default function StudentsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {filteredStudents.map((stu) => {
+                  {pagedStudents.map((stu) => {
                     const alots = activeAllotmentsByStudent.get(stu.id) ?? [];
                     const primary = alots[0];
                     const primarySeat = primary ? seatById.get(primary.seatId) : null;
@@ -407,6 +420,12 @@ export default function StudentsPage() {
               </table>
             </div>
           </div>
+          <Pagination
+            page={safePage}
+            totalItems={filteredStudents.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+          />
         </>
       )}
 

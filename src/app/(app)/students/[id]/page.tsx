@@ -269,9 +269,9 @@ function StudentProfileContent() {
         {payments.length === 0 ? (
           <EmptyState title="No payments recorded yet" />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="max-h-[340px] overflow-auto">
             <table className="w-full min-w-[540px] text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              <thead className="sticky top-0 border-b border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                 <tr>
                   <th className="py-2">Receipt</th>
                   <th className="py-2">Date</th>

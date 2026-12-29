@@ -102,7 +102,7 @@ export default function AttendancePage() {
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto pr-1 dark:divide-slate-800">
             {rows.map(({ student, seat, isPresent, lastVisit, daysAbsent }) => (
               <div
                 key={student.id}

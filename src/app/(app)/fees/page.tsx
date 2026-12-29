@@ -15,6 +15,7 @@ import { useLibraryStore } from "@/lib/data/store";
 import { buildWhatsAppReminderUrl, getAllotmentBalanceDue } from "@/lib/domain/rules";
 import { addDaysISO, diffDaysISO, formatDayMonth, formatINR, formatShortDate, formatTimestampIST } from "@/lib/format";
 import { EmptyState, Modal, StatCard } from "@/components/ui/primitives";
+import { Pagination } from "@/components/ui/Pagination";
 import { CollectFeeModal } from "@/components/modals/CollectFeeModal";
 import { ReceiptModal } from "@/components/modals/ReceiptModal";
 import type { Allotment, Payment } from "@/types";
@@ -24,6 +25,7 @@ export default function FeesPage() {
   const { state, todayISO } = useLibraryStore();
   const [tab, setTab] = useState<"overdue" | "due" | "payments">("overdue");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [collectTarget, setCollectTarget] = useState<Allotment | null>(null);
   const [receiptPayment, setReceiptPayment] = useState<Payment | null>(null);
   const [remindedIds, setRemindedIds] = useState<string[]>([]);
@@ -96,6 +98,15 @@ export default function FeesPage() {
       );
     })
     .sort((a, b) => b.paidAt.localeCompare(a.paidAt));
+
+  const PAGE_SIZE = 20;
+  const totalPayPages = Math.max(1, Math.ceil(filteredPayments.length / PAGE_SIZE));
+  const safePayPage = Math.min(page, totalPayPages);
+  const pagedPayments = filteredPayments.slice((safePayPage - 1) * PAGE_SIZE, safePayPage * PAGE_SIZE);
+
+  const totalDuePages = Math.max(1, Math.ceil(activeList.length / PAGE_SIZE));
+  const safeDuePage = Math.min(page, totalDuePages);
+  const pagedDueList = activeList.slice((safeDuePage - 1) * PAGE_SIZE, safeDuePage * PAGE_SIZE);
 
   const receiptAllotment = receiptPayment
     ? state.allotments.find((a) => a.id === receiptPayment.allotmentId) ?? null
@@ -220,7 +231,10 @@ export default function FeesPage() {
             <button
               key={key}
               type="button"
-              onClick={() => setTab(key)}
+              onClick={() => {
+                setTab(key);
+                setPage(1);
+              }}
               className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                 tab === key
                   ? "bg-slate-950 text-white dark:bg-indigo-600"
@@ -237,7 +251,10 @@ export default function FeesPage() {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search student, seat, or receipt..."
             className="w-full rounded-xl border-2 border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
           />
@@ -251,7 +268,7 @@ export default function FeesPage() {
           <>
             {/* Mobile Payment Cards (< md) */}
             <div className="space-y-2.5 md:hidden">
-              {filteredPayments.map((p) => {
+              {pagedPayments.map((p) => {
                 const stu = studentById.get(p.studentId);
                 return (
                   <div
@@ -311,7 +328,7 @@ export default function FeesPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {filteredPayments.map((p) => {
+                  {pagedPayments.map((p) => {
                     const stu = studentById.get(p.studentId);
                     return (
                       <tr key={p.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
@@ -364,13 +381,19 @@ export default function FeesPage() {
                 </table>
               </div>
             </div>
+            <Pagination
+              page={safePayPage}
+              totalItems={filteredPayments.length}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           </>
         )
       ) : activeList.length === 0 ? (
         <EmptyState title={en.fees.noPending} />
       ) : (
         <div className="space-y-2.5">
-          {activeList.map(({ allotment, student, seat, shift, daysLeft, balance }) => {
+          {pagedDueList.map(({ allotment, student, seat, shift, daysLeft, balance }) => {
             if (!student || !seat || !shift) return null;
             const isOverdue = daysLeft < 0;
             const reminded = remindedIds.includes(allotment.id);
@@ -453,6 +476,12 @@ export default function FeesPage() {
               </div>
             );
           })}
+          <Pagination
+            page={safeDuePage}
+            totalItems={activeList.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+          />
         </div>
       )}
 

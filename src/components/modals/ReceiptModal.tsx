@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { createPortal } from "react-dom";
 import { MessageCircle, Printer } from "lucide-react";
 import type { Payment, Seat, Shift, Student } from "@/types";
 import { Modal } from "@/components/ui/primitives";
@@ -165,18 +166,22 @@ export function ReceiptModal({
 
   return (
     <>
-      {/* Dedicated printable version — stays visible when everything else (.no-print) hides! */}
-      <div className="print-receipt-root hidden p-6">
-        <ReceiptBody
-          payment={payment}
-          student={student}
-          seat={seat}
-          shift={shift}
-          libraryName={libraryName}
-          libraryAddress={libraryAddress}
-          libraryPhone={libraryPhone}
-        />
-      </div>
+      {/* Portal directly to document.body so @media print hides the entire app shell & hall map */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <div className="print-receipt-root hidden p-4">
+            <ReceiptBody
+              payment={payment}
+              student={student}
+              seat={seat}
+              shift={shift}
+              libraryName={libraryName}
+              libraryAddress={libraryAddress}
+              libraryPhone={libraryPhone}
+            />
+          </div>,
+          document.body
+        )}
 
       <Modal open={open} onClose={onClose} title={`Receipt ${payment.receiptNo}`} maxWidth="max-w-md">
         <ReceiptBody

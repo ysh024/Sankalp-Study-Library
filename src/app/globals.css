@@ -159,6 +159,11 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
     display: none !important;
   }
 
+  /* When a receipt modal is open, hide the entire app/hall map and print ONLY the 1-page receipt */
+  body:has(> .print-receipt-root) > :not(.print-receipt-root) {
+    display: none !important;
+  }
+
   .print-receipt-root {
     display: block !important;
     position: static !important;
@@ -167,10 +172,13 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
     color: #000000 !important;
     padding: 0 !important;
     margin: 0 auto !important;
+    width: 100% !important;
     max-width: 148mm !important;
     box-shadow: none !important;
     border: 1.5px solid #000000 !important;
     border-radius: 8px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-receipt-root * {

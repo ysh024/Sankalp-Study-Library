@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sslLogoBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="55%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <linearGradient id="sslSpark" x1="32" y1="12" x2="32" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="18" fill="url(#sslLogoBg)" />
+  <path d="M15 26C21.5 26 27.5 28 32 32V49C27.5 45.2 21.5 43.2 15 43.2V26Z" fill="#ffffff" />
+  <path d="M49 26C42.5 26 36.5 28 32 32V49C36.5 45.2 42.5 43.2 49 43.2V26Z" fill="#e0e7ff" />
+  <path d="M32 11.5L35 19.2L42 21.2L35 23.2L32 30L29 23.2L22 21.2L29 19.2L32 11.5Z" fill="url(#sslSpark)" />
+</svg>

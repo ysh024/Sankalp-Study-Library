@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -20,6 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLibraryStore } from "@/lib/data/store";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { en } from "@/i18n/en";
 
 const THEME_KEY = "sankalp-theme";
@@ -167,9 +167,7 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-900/50">
-            <BookOpen className="h-5 w-5" />
-          </div>
+          <BrandLogo size={44} className="shadow-lg shadow-indigo-900/50" />
           <div>
             <p className="text-lg font-extrabold tracking-tight">{state.settings.libraryName}</p>
             <p className="text-xs font-medium text-indigo-300">{en.app.tagline}</p>
@@ -255,9 +253,7 @@ export default function LoginPage() {
         <div className="w-full max-w-[420px]">
           {/* Mobile Brand Header */}
           <div className="mb-6 flex items-center gap-3 lg:hidden">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md">
-              <BookOpen className="h-5 w-5" />
-            </div>
+            <BrandLogo size={44} className="shadow-md" />
             <div>
               <p className="text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">
                 {state.settings.libraryName}

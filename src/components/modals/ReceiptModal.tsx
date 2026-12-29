@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { MessageCircle, Printer } from "lucide-react";
 import type { Payment, Seat, Shift, Student } from "@/types";
 import { Modal } from "@/components/ui/primitives";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
   formatINR,
   formatShortDate,
@@ -33,6 +34,9 @@ function ReceiptBody({
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-800/70">
       <div className="border-b border-dashed border-slate-300 pb-4 text-center dark:border-slate-600">
+        <div className="mb-2 flex justify-center">
+          <BrandLogo size={36} mono />
+        </div>
         <p className="text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">
           {libraryName}
         </p>

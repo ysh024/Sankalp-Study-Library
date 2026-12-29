@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
-  BookOpen,
   CalendarCheck,
   Compass,
   Grid3X3,
@@ -30,6 +29,7 @@ import { useLibraryStore } from "@/lib/data/store";
 import { getPresentStudentIds } from "@/lib/domain/rules";
 import { QuickJumpModal } from "@/components/ui/QuickJumpModal";
 import { OnboardingTourModal, openOnboardingTour } from "@/components/ui/OnboardingTourModal";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { en } from "@/i18n/en";
 
 const NAV_ITEMS = [
@@ -249,9 +249,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
             collapsed ? "justify-center px-2" : "gap-3 px-4"
           }`}
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-            <BookOpen className="h-5 w-5" />
-          </div>
+          <BrandLogo size={40} className="shadow-sm" />
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-bold leading-tight text-white">
@@ -348,9 +346,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
         {/* Crisp High-Contrast Top Header */}
         <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-300/80 bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors dark:border-slate-800 dark:bg-slate-900 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white dark:bg-indigo-600">
-              <BookOpen className="h-4 w-4" />
-            </div>
+            <BrandLogo size={32} />
             <span className="truncate text-sm font-bold text-slate-950 dark:text-white">
               {state.settings.libraryName}
             </span>

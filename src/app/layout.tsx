@@ -25,10 +25,41 @@ const preHydrationScript = `
 })();
 `;
 
+function getMetadataBase(): URL {
+  const raw =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+  try {
+    return new URL(raw);
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: "Sankalp Study Library — Seat Manager",
   description:
-    "Modern high-contrast library seat management web app for tracking 72 seats, fees, attendance, and student records.",
+    "Modern library seat management web app for tracking 72 seats, student records, fees, printable receipts, WhatsApp reminders, and attendance.",
+  applicationName: "Sankalp Study Library",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Sankalp Study Library",
+    title: "Sankalp Study Library — Seat Manager",
+    description:
+      "Live 72-seat floor plan, fee tracking, 1-page A5 receipts, WhatsApp reminders, Excel import/export, and attendance.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sankalp Study Library — Seat Manager",
+    description:
+      "Live 72-seat floor plan, fee tracking, 1-page A5 receipts, WhatsApp reminders, Excel import/export, and attendance.",
+  },
 };
 
 export default function RootLayout({

@@ -120,7 +120,7 @@ function DeskStrip({
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-[#6f4f2f]/70 dark:bg-[#b5916e]/60" />
       )}
       {label && middle && (
-        <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded bg-[#fbf5ec] px-2 text-[7px] font-bold uppercase tracking-[0.18em] text-[#5c3d1e] dark:bg-slate-900 dark:text-amber-200">
+        <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded bg-[#f6f3ee]/95 px-2.5 text-[7px] font-bold uppercase tracking-[0.18em] text-[#6d5133] dark:bg-[#1a211e]/95 dark:text-amber-200/80">
           {label}
         </span>
       )}
@@ -244,7 +244,9 @@ const SeatTile = React.memo(function SeatTile({
       {info.isPresentNow && (
         <span
           className={`pointer-events-none absolute right-1 top-1.5 h-2 w-2 rounded-full ${
-            isOverdue ? "bg-emerald-300 ring-1 ring-rose-700" : "bg-emerald-500 ring-1 ring-white dark:ring-slate-900"
+            isOverdue
+              ? "bg-emerald-300 ring-1 ring-red-900 shadow-[0_0_6px_rgba(110,231,183,0.9)]"
+              : "bg-emerald-400 ring-1 ring-white shadow-[0_0_6px_rgba(16,185,129,0.85)] dark:ring-[#1a211e]"
           }`}
         />
       )}
@@ -258,19 +260,19 @@ const SeatTile = React.memo(function SeatTile({
           zoom ? "text-[10px]" : "text-[8.5px] md:hidden lg:block"
         }`}
       >
-        {info.student ? firstName(info.student.name) : info.state === "disabled" ? "Off" : "Open"}
+        {info.student ? firstName(info.student.name) : info.state === "disabled" ? "—" : "+"}
       </span>
 
       <span
         className={`text-[7.5px] font-bold uppercase leading-none tracking-wider ${
           isOverdue
-            ? "text-rose-50"
+            ? "text-red-50"
             : info.state === "paid"
               ? "text-blue-700 dark:text-blue-400"
               : info.state === "due"
                 ? "text-amber-800 dark:text-amber-300"
                 : info.state === "available"
-                  ? "text-emerald-700 dark:text-emerald-400"
+                  ? "text-emerald-700/85 dark:text-emerald-400/85"
                   : "text-slate-500"
         }`}
       >
@@ -376,11 +378,11 @@ export function HallMapView() {
     return (
       <div className="neo-surface-sm flex w-14 shrink-0 flex-col items-center justify-center rounded-xl px-1.5 py-1.5 text-center">
         <span className="text-xs font-bold leading-none text-slate-900 dark:text-white">Row {row}</span>
-        <span className="mt-1 inline-block min-w-[32px] text-[9px] font-semibold leading-none text-blue-700 tabular-nums dark:text-blue-400">
+        <span className="mt-1 inline-block min-w-[32px] text-[9px] font-semibold leading-none text-emerald-700 tabular-nums dark:text-emerald-400">
           {occ}/{tot}
         </span>
-        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-          <div className="h-full rounded-full bg-blue-600 dark:bg-blue-400" style={{ width: `${pct}%` }} />
+        <div className="neo-inset mt-1 h-1.5 w-full overflow-hidden rounded-full">
+          <div className="h-full rounded-full bg-emerald-600 dark:bg-emerald-400" style={{ width: `${pct}%` }} />
         </div>
         <span className="mt-0.5 text-[7px] leading-none text-slate-500 dark:text-slate-400">{note}</span>
       </div>

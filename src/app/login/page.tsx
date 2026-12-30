@@ -146,7 +146,7 @@ export default function LoginPage() {
   };
 
   const inputBase =
-    "h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm font-medium text-slate-950 placeholder:text-slate-400 transition-[border-color,box-shadow] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800/90 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500";
+    "neo-inset h-11 w-full rounded-xl pl-10 pr-4 text-sm font-medium text-slate-950 placeholder:text-slate-400 transition-[box-shadow] focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white dark:placeholder:text-slate-500";
 
   return (
     <div className="relative flex min-h-screen w-full bg-[#e6ebf2] dark:bg-[#161b26]">
@@ -155,7 +155,7 @@ export default function LoginPage() {
         type="button"
         onClick={toggleTheme}
         aria-label="Toggle color theme"
-        className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800"
+        className="neo-btn absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-700 dark:text-amber-300"
       >
         {hydrated && theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>

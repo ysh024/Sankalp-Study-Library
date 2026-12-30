@@ -148,7 +148,7 @@ export function CustomSelect<T extends string = string>({
               transform: coords.openUpward ? "translateY(-100%)" : "none",
               zIndex: 120,
             }}
-            className="no-print slim-scroll overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl ring-1 ring-slate-950/5 dark:border-slate-700 dark:bg-slate-900 dark:ring-white/10"
+            className="no-print neo-card slim-scroll overflow-y-auto rounded-2xl p-1.5"
           >
             {options.map((opt, idx) => {
               const isSelected = opt.value === value;

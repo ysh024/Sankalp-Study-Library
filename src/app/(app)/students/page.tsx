@@ -98,7 +98,7 @@ export default function StudentsPage() {
           <button
             type="button"
             onClick={() => setImportOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="neo-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100"
           >
             <Upload className="h-4 w-4" />
             Import Excel
@@ -116,7 +116,7 @@ export default function StudentsPage() {
 
       {/* Tabs + Search */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="grid w-full grid-cols-3 rounded-xl border-2 border-slate-300 bg-white p-1 sm:inline-flex sm:w-auto dark:border-slate-700 dark:bg-slate-900">
+        <div className="neo-inset grid w-full grid-cols-3 rounded-xl p-1 sm:inline-flex sm:w-auto">
           {(
             [
               ["active", en.students.tabs.active, counts.active],
@@ -153,7 +153,7 @@ export default function StudentsPage() {
               setPage(1);
             }}
             placeholder={en.students.searchPlaceholder}
-            className="w-full rounded-xl border-2 border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
+            className="neo-inset w-full rounded-xl py-2 pl-9 pr-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white dark:placeholder:text-slate-400"
           />
         </div>
       </div>
@@ -235,7 +235,7 @@ export default function StudentsPage() {
               return (
                 <div
                   key={stu.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                  className="neo-card rounded-2xl p-3.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -310,7 +310,7 @@ export default function StudentsPage() {
           </div>
 
           {/* Desktop Table (>= md) */}
-          <div className="hidden min-h-[420px] overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm md:block dark:border-slate-700 dark:bg-slate-900">
+          <div className="neo-card hidden min-h-[420px] overflow-hidden rounded-2xl md:block">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] table-fixed text-left text-sm">
                 <thead className="border-b-2 border-slate-200 bg-slate-950 text-xs font-bold uppercase tracking-wide text-slate-100 dark:border-slate-800">

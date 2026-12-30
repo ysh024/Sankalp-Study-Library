@@ -105,7 +105,7 @@ export function EditStudentModal({
   };
 
   const inputClass =
-    "h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "neo-inset h-10 w-full rounded-xl px-3 text-sm text-slate-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white";
   const labelClass = "mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300";
 
   return (

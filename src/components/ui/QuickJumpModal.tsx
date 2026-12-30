@@ -128,7 +128,7 @@ export function QuickJumpModal({ open, onClose }: { open: boolean; onClose: () =
       aria-label="Quick Jump"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+        className="neo-card w-full max-w-xl overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">

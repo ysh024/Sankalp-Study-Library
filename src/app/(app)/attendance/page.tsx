@@ -97,7 +97,7 @@ export default function AttendancePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={en.attendance.searchPlaceholder}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="neo-inset w-full rounded-xl py-2 pl-9 pr-3 text-sm text-slate-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white"
               />
             </div>
           </div>

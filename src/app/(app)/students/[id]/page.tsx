@@ -175,7 +175,7 @@ function StudentProfileContent() {
             <button
               type="button"
               onClick={() => setEditOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="neo-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100"
             >
               <Pencil className="h-3.5 w-3.5" />
               Edit
@@ -280,7 +280,7 @@ function StudentProfileContent() {
       </div>
 
       {/* Clean 3-Tab Switcher (Eliminates vertical scroll clutter!) */}
-      <div className="grid w-full grid-cols-3 rounded-xl border border-slate-200 bg-white p-1 shadow-xs sm:inline-flex sm:w-auto dark:border-slate-800 dark:bg-slate-900">
+      <div className="neo-inset grid w-full grid-cols-3 rounded-xl p-1 sm:inline-flex sm:w-auto">
         {(
           [
             ["overview", "Seat & Info"],
@@ -306,7 +306,7 @@ function StudentProfileContent() {
       {/* TAB 1: Overview & Seat History */}
       {tab === "overview" && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <section className="neo-card rounded-2xl p-5">
             <h2 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
               <Grid3X3 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               Active Seat
@@ -390,7 +390,7 @@ function StudentProfileContent() {
             </dl>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <section className="neo-card rounded-2xl p-5">
             <h2 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
               Past Seat History ({pastAllotments.length})
             </h2>
@@ -437,7 +437,7 @@ function StudentProfileContent() {
 
       {/* TAB 2: Paginated Payment History */}
       {tab === "payments" && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               {en.students.paymentHistory}
@@ -546,7 +546,7 @@ function StudentProfileContent() {
 
       {/* TAB 3: Paginated Attendance Log */}
       {tab === "attendance" && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <h2 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
             {en.students.attendanceLog} ({attendance.length})
           </h2>

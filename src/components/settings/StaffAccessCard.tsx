@@ -130,7 +130,7 @@ export function StaffAccessCard() {
   };
 
   return (
-    <section className="rounded-2xl border border-slate-300/80 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <section className="neo-card rounded-2xl p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">

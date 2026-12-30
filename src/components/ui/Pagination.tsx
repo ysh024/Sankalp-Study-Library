@@ -22,7 +22,7 @@ export function Pagination({
   const end = Math.min(totalItems, safePage * pageSize);
 
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs shadow-xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="neo-surface-sm mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-xs">
       <span className="font-medium tabular-nums text-slate-600 dark:text-slate-400">
         Showing <strong className="text-slate-950 dark:text-white">{start}–{end}</strong> of{" "}
         <strong className="text-slate-950 dark:text-white">{totalItems}</strong>

@@ -98,7 +98,7 @@ export function CollectFeeModal({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "neo-inset w-full rounded-xl px-3 py-2 text-sm text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white";
 
   return (
     <Modal

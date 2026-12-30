@@ -72,7 +72,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: preHydrationScript }} />
       </head>
-      <body className="min-h-full bg-[#e6ebf2] text-slate-950 transition-colors dark:bg-[#161b26] dark:text-slate-100">
+      <body className="min-h-full bg-[#f2efe9] text-[#14211b] transition-colors dark:bg-[#141917] dark:text-[#eef2f0]">
         <ToastProvider>
           <LibraryStoreProvider>{children}</LibraryStoreProvider>
         </ToastProvider>

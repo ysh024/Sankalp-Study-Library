@@ -151,7 +151,7 @@ export function Modal({
       aria-label={title}
     >
       <div
-        className={`flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-t-3xl bg-[#e9eef5] shadow-2xl ring-1 ring-white/60 sm:rounded-3xl dark:bg-[#1a202d] dark:ring-white/10`}
+        className={`flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-t-3xl bg-[#f6f3ee] shadow-2xl ring-1 ring-white/70 sm:rounded-3xl dark:bg-[#1a211e] dark:ring-white/10`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-4 dark:border-slate-800 dark:bg-slate-950">

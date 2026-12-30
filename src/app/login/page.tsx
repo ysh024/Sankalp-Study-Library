@@ -149,7 +149,7 @@ export default function LoginPage() {
     "neo-inset h-11 w-full rounded-xl pl-10 pr-4 text-sm font-medium text-slate-950 placeholder:text-slate-400 transition-[box-shadow] focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:text-white dark:placeholder:text-slate-500";
 
   return (
-    <div className="relative flex min-h-screen w-full bg-[#e6ebf2] dark:bg-[#161b26]">
+    <div className="relative flex min-h-screen w-full bg-[#f2efe9] dark:bg-[#141917]">
       {/* Theme Toggle (Top Right) */}
       <button
         type="button"
@@ -161,7 +161,7 @@ export default function LoginPage() {
       </button>
 
       {/* Left Brand Showcase Panel (Desktop lg+) */}
-      <aside className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-slate-950 p-10 text-white lg:flex xl:p-14">
+      <aside className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-[#0f1e19] p-10 text-white lg:flex xl:p-14">
         {/* Subtle indigo ambient glow */}
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-600/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />

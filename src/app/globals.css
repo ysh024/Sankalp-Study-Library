@@ -3,26 +3,26 @@
 
 :root {
   color-scheme: light;
-  --background: #e6ebf2;
-  --foreground: #0f172a;
-  --surface: #e6ebf2;
-  --surface-elevated: #ecf0f6;
-  --border-strong: rgba(255, 255, 255, 0.72);
-  --accent: #4f46e5;
-  --neo-shadow-dark: #c5cdd8;
+  --background: #f2efe9;
+  --foreground: #14211b;
+  --surface: #f2efe9;
+  --surface-elevated: #f6f3ee;
+  --border-strong: rgba(255, 255, 255, 0.78);
+  --accent: #047857;
+  --neo-shadow-dark: #d4cec3;
   --neo-shadow-light: #ffffff;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #161b26;
-  --foreground: #f1f5f9;
-  --surface: #161b26;
-  --surface-elevated: #1c2230;
+  --background: #141917;
+  --foreground: #eef2f0;
+  --surface: #141917;
+  --surface-elevated: #1a211e;
   --border-strong: rgba(255, 255, 255, 0.05);
-  --accent: #6366f1;
-  --neo-shadow-dark: #0c0f16;
-  --neo-shadow-light: #202736;
+  --accent: #10b981;
+  --neo-shadow-dark: #0a0d0b;
+  --neo-shadow-light: #222b27;
 }
 
 @theme inline {
@@ -30,16 +30,29 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand Palette: Warm Ivory & Deep Forest Emerald */
+  --color-indigo-50: #ecfdf5;
+  --color-indigo-100: #d1fae5;
+  --color-indigo-200: #a7f3d0;
+  --color-indigo-300: #6ee7b7;
+  --color-indigo-400: #34d399;
+  --color-indigo-500: #10b981;
+  --color-indigo-600: #047857;
+  --color-indigo-700: #065f46;
+  --color-indigo-800: #064e3b;
+  --color-indigo-900: #064032;
+  --color-indigo-950: #052e23;
 }
 
 html {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #94a3b8 #e2e8f0;
+  scrollbar-color: #c2bbb0 #f2efe9;
 }
 
 html.dark {
-  scrollbar-color: #334155 #070b14;
+  scrollbar-color: #2f3b35 #141917;
 }
 
 /* Sleek global scrollbars matching active light/dark theme */
@@ -48,26 +61,26 @@ html.dark {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #e2e8f0;
+  background: #f2efe9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: #c2bbb0;
   border-radius: 9999px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #f2efe9;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #9f9689;
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: #141917;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border: 2px solid #070b14;
+  background: #2f3b35;
+  border: 2px solid #141917;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #42524a;
 }
 
 body {
@@ -182,14 +195,14 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
    Refined Hybrid Neumorphism (Soft UI with WCAG AA+ Contrast & Zero CLS)
    ===================================================================== */
 .neo-card {
-  background: #e9eef5;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: #f6f3ee;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
     6px 6px 14px var(--neo-shadow-dark),
     -6px -6px 14px var(--neo-shadow-light);
 }
 .dark .neo-card {
-  background: #1a202d;
+  background: #1a211e;
   border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow:
     7px 7px 15px var(--neo-shadow-dark),
@@ -197,14 +210,14 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
 }
 
 .neo-surface-sm {
-  background: #e9eef5;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: #f6f3ee;
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
     3px 3px 7px var(--neo-shadow-dark),
     -3px -3px 7px var(--neo-shadow-light);
 }
 .dark .neo-surface-sm {
-  background: #1c2230;
+  background: #1c2420;
   border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow:
     4px 4px 8px var(--neo-shadow-dark),
@@ -212,23 +225,23 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
 }
 
 .neo-inset {
-  background: #e2e8f0;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: #eae5dc;
+  border: 1px solid rgba(120, 113, 100, 0.14);
   box-shadow:
     inset 3px 3px 6px var(--neo-shadow-dark),
     inset -3px -3px 6px var(--neo-shadow-light);
 }
 .dark .neo-inset {
-  background: #131822;
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: #101513;
+  border: 1px solid rgba(0, 0, 0, 0.28);
   box-shadow:
     inset 3px 3px 7px var(--neo-shadow-dark),
     inset -3px -3px 6px var(--neo-shadow-light);
 }
 
 .neo-btn {
-  background: #e9eef5;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: #f6f3ee;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
     3px 3px 7px var(--neo-shadow-dark),
     -3px -3px 7px var(--neo-shadow-light);
@@ -245,14 +258,14 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
     inset -2px -2px 5px var(--neo-shadow-light);
 }
 .dark .neo-btn {
-  background: #1c2230;
+  background: #1c2420;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow:
     4px 4px 8px var(--neo-shadow-dark),
     -3px -3px 7px var(--neo-shadow-light);
 }
 .dark .neo-btn:hover {
-  background: #22293a;
+  background: #232d28;
 }
 .dark .neo-btn:active {
   box-shadow:
@@ -262,13 +275,13 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
 
 .neo-seat {
   box-shadow:
-    3px 3px 6px rgba(176, 186, 200, 0.75),
+    3px 3px 6px rgba(188, 181, 169, 0.65),
     -2px -2px 5px rgba(255, 255, 255, 0.92);
 }
 .dark .neo-seat {
   box-shadow:
-    3px 3px 6px rgba(8, 11, 18, 0.8),
-    -2px -2px 5px rgba(38, 47, 66, 0.55);
+    3px 3px 6px rgba(8, 11, 10, 0.82),
+    -2px -2px 5px rgba(38, 49, 44, 0.52);
 }
 
 /* Crisp black-and-white print receipt (works even when app is in Dark Mode!) */

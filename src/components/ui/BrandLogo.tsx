@@ -43,9 +43,9 @@ export function BrandLogo({
         <>
           <defs>
             <linearGradient id="sslLogoBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#6366f1" />
-              <stop offset="55%" stopColor="#4f46e5" />
-              <stop offset="100%" stopColor="#312e81" />
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="55%" stopColor="#047857" />
+              <stop offset="100%" stopColor="#022c22" />
             </linearGradient>
             <linearGradient id="sslSpark" x1="32" y1="12" x2="32" y2="29" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#fde047" />
@@ -62,13 +62,13 @@ export function BrandLogo({
           />
           <path
             d="M49 26C42.5 26 36.5 28 32 32V49C36.5 45.2 42.5 43.2 49 43.2V26Z"
-            fill="#e0e7ff"
+            fill="#d1fae5"
           />
           {/* Subtle page lines */}
-          <path d="M20 32.5C23.5 32.8 26.8 33.8 29 35.4" stroke="#6366f1" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
-          <path d="M20 37.8C23.5 38.1 26.8 39.1 29 40.7" stroke="#6366f1" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
-          <path d="M44 32.5C40.5 32.8 37.2 33.8 35 35.4" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
-          <path d="M44 37.8C40.5 38.1 37.2 39.1 35 40.7" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
+          <path d="M20 32.5C23.5 32.8 26.8 33.8 29 35.4" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
+          <path d="M20 37.8C23.5 38.1 26.8 39.1 29 40.7" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
+          <path d="M44 32.5C40.5 32.8 37.2 33.8 35 35.4" stroke="#047857" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
+          <path d="M44 37.8C40.5 38.1 37.2 39.1 35 40.7" stroke="#047857" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.45" />
           {/* Rising focus star/spark */}
           <path
             d="M32 11.5L35 19.2L42 21.2L35 23.2L32 30L29 23.2L22 21.2L29 19.2L32 11.5Z"

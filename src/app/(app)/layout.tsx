@@ -134,7 +134,7 @@ function MobileBottomNav() {
   };
 
   return (
-    <nav className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-800 bg-slate-950 px-1 pb-[env(safe-area-inset-bottom)] pt-1 lg:hidden">
+    <nav className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-emerald-950/70 bg-[#0f1e19] px-1 pb-[env(safe-area-inset-bottom)] pt-1 lg:hidden">
       {MOBILE_NAV.map((item) => {
         const Icon = item.icon;
         const active = isActive(item.href);
@@ -236,11 +236,11 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
   };
 
   return (
-    <div className="flex min-h-screen bg-[#e6ebf2] transition-colors dark:bg-[#161b26]">
-      {/* High-Contrast Collapsible Dark Obsidian Sidebar */}
+    <div className="flex min-h-screen bg-[#f2efe9] transition-colors dark:bg-[#141917]">
+      {/* High-Contrast Collapsible Deep Forest Sidebar */}
       <aside
         data-sidebar="main"
-        className={`no-print sticky top-0 hidden h-screen shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-white transition-[width] duration-200 lg:flex ${
+        className={`no-print sticky top-0 hidden h-screen shrink-0 flex-col border-r border-emerald-950/60 bg-[#0f1e19] text-white transition-[width] duration-200 lg:flex ${
           hydrated && collapsed ? "w-16" : "w-56"
         }`}
       >
@@ -344,7 +344,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Crisp High-Contrast Top Header */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/60 bg-[#e6ebf2]/90 px-4 py-2.5 backdrop-blur-md transition-colors dark:border-white/5 dark:bg-[#161b26]/90 sm:px-5">
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/60 bg-[#f2efe9]/90 px-4 py-2.5 backdrop-blur-md transition-colors dark:border-white/5 dark:bg-[#141917]/90 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
             <BrandLogo size={32} />
             <span className="truncate text-sm font-bold text-slate-950 dark:text-white">

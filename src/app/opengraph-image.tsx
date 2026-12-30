@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e1b4b 100%)",
+          background: "linear-gradient(135deg, #0b1613 0%, #0f1e19 55%, #064032 100%)",
           padding: "64px 72px",
           fontFamily: "sans-serif",
           color: "#ffffff",
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
                 width: "88px",
                 height: "88px",
                 borderRadius: "24px",
-                background: "linear-gradient(145deg, #6366f1 0%, #4f46e5 55%, #312e81 100%)",
+                background: "linear-gradient(145deg, #10b981 0%, #047857 55%, #022c22 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -80,7 +80,7 @@ export default function OpenGraphImage() {
               <span style={{ fontSize: "30px", fontWeight: 800, letterSpacing: "-0.02em" }}>
                 Sankalp Study Library
               </span>
-              <span style={{ fontSize: "18px", fontWeight: 600, color: "#a5b4fc" }}>
+              <span style={{ fontSize: "18px", fontWeight: 600, color: "#6ee7b7" }}>
                 Seat Manager
               </span>
             </div>

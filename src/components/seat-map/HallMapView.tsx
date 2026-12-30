@@ -289,7 +289,7 @@ export function HallMapView() {
   const activeShift = state.shifts.find((s) => s.isActive) ?? state.shifts[0] ?? null;
   const focusParam = searchParams.get("focus") ?? "";
 
-  const [stateFilter, setStateFilter] = useState<SeatVisualState | "all">("all");
+  const [stateFilter, setStateFilter] = useState<SeatVisualState | "all" | "active" | "inside">("all");
   const [searchQuery, setSearchQuery] = useState(focusParam);
   const [zoom, setZoom] = useState(false);
   const [flipHorizontal, setFlipHorizontal] = useState(false);
@@ -318,8 +318,12 @@ export function HallMapView() {
   );
 
   const counts = useMemo(() => {
-    const c = { available: 0, paid: 0, due: 0, overdue: 0, disabled: 0 };
-    for (const s of seatInfos) c[s.state]++;
+    const c = { available: 0, paid: 0, due: 0, overdue: 0, disabled: 0, active: 0, inside: 0 };
+    for (const s of seatInfos) {
+      c[s.state]++;
+      if (s.state !== "available" && s.state !== "disabled") c.active++;
+      if (s.isPresentNow) c.inside++;
+    }
     return c;
   }, [seatInfos]);
 
@@ -336,7 +340,13 @@ export function HallMapView() {
 
   const q = searchQuery.trim().toLowerCase();
   const isMatch = (info: ComputedSeatInfo) => {
-    const matchesState = stateFilter === "all" || info.state === stateFilter;
+    const matchesState =
+      stateFilter === "all" ||
+      (stateFilter === "active"
+        ? info.state !== "available" && info.state !== "disabled"
+        : stateFilter === "inside"
+          ? info.isPresentNow
+          : info.state === stateFilter);
     const matchesQuery =
       !q ||
       info.seat.displayLabel.toLowerCase().includes(q) ||
@@ -528,6 +538,18 @@ export function HallMapView() {
           >
             All <span className="ml-1 opacity-75 tabular-nums">{seatInfos.length}</span>
           </button>
+          <button
+            type="button"
+            onClick={() => setStateFilter(stateFilter === "active" ? "all" : "active")}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+              stateFilter === "active"
+                ? "border-indigo-700 bg-indigo-600 text-white ring-2 ring-indigo-500/40 ring-offset-1 dark:ring-offset-[#1a211e]"
+                : "border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/70"
+            }`}
+          >
+            <span>Active</span>
+            <span className="opacity-80 tabular-nums">{counts.active}</span>
+          </button>
           {(["available", "paid", "due", "overdue", "disabled"] as SeatVisualState[]).map((s) => {
             const meta = SEAT_STATE_META[s];
             const active = stateFilter === s;
@@ -545,9 +567,25 @@ export function HallMapView() {
               </button>
             );
           })}
-          <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-slate-500 sm:inline-flex dark:text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Inside now
-          </span>
+          <button
+            type="button"
+            onClick={() => setStateFilter(stateFilter === "inside" ? "all" : "inside")}
+            className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+              stateFilter === "inside"
+                ? "border-emerald-600 bg-emerald-600 text-white ring-2 ring-emerald-500/40 ring-offset-1 dark:ring-offset-[#1a211e]"
+                : "border-emerald-300/80 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                stateFilter === "inside"
+                  ? "bg-white"
+                  : "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]"
+              }`}
+            />
+            <span>Inside now</span>
+            <span className="opacity-80 tabular-nums">{counts.inside}</span>
+          </button>
         </div>
       </div>
 

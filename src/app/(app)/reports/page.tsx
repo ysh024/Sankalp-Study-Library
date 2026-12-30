@@ -157,7 +157,7 @@ export default function ReportsPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Cash vs UPI Donut Chart */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
             {en.reports.monthlyRevenue}
           </h2>
@@ -208,7 +208,7 @@ export default function ReportsPage() {
         </section>
 
         {/* Interactive Row Occupancy Bar Chart */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
             {en.reports.shiftBreakdown}
           </h2>
@@ -226,7 +226,7 @@ export default function ReportsPage() {
         </section>
 
         {/* Exam Mix */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
             {en.reports.examBreakdown}
           </h2>
@@ -253,7 +253,7 @@ export default function ReportsPage() {
         </section>
 
         {/* Top Pending */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
             {en.reports.pendingSummary}
           </h2>

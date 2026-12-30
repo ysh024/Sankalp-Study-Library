@@ -151,7 +151,7 @@ export function Modal({
       aria-label={title}
     >
       <div
-        className={`flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-700 dark:bg-slate-900`}
+        className={`flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-t-3xl bg-[#e9eef5] shadow-2xl ring-1 ring-white/60 sm:rounded-3xl dark:bg-[#1a202d] dark:ring-white/10`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-4 dark:border-slate-800 dark:bg-slate-950">
@@ -253,11 +253,11 @@ export function StatCard({
   }[tone];
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+    <div className="neo-card rounded-2xl p-4 transition-[box-shadow,background-color] duration-150">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
+        <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</p>
         <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+          className={`neo-inset flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
             masked ? "bg-slate-100 text-slate-500 dark:bg-slate-800" : styles
           }`}
         >

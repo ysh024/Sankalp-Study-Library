@@ -170,7 +170,7 @@ export default function FeesPage() {
       </div>
 
       {/* 14-Day Upcoming Fee Renewal Calendar Strip */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="neo-card rounded-2xl p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
             Next 14 Days · Fee Renewals

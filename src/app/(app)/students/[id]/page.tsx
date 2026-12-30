@@ -124,7 +124,7 @@ function StudentProfileContent() {
       </Link>
 
       {/* Compact Profile Header */}
-      <div className="rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="neo-card rounded-2xl border-t-4 border-t-indigo-600 p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">

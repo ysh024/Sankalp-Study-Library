@@ -149,7 +149,7 @@ export default function LoginPage() {
     "h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm font-medium text-slate-950 placeholder:text-slate-400 transition-[border-color,box-shadow] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800/90 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-500";
 
   return (
-    <div className="relative flex min-h-screen w-full bg-[#eef2f6] dark:bg-[#070b14]">
+    <div className="relative flex min-h-screen w-full bg-[#e6ebf2] dark:bg-[#161b26]">
       {/* Theme Toggle (Top Right) */}
       <button
         type="button"
@@ -264,7 +264,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40">
+          <div className="neo-card rounded-3xl p-6 sm:p-8">
             {authStatus === "loading" ? (
               <div className="space-y-4 py-8">
                 <div className="h-6 w-40 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />

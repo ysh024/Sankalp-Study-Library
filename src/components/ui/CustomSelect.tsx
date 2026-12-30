@@ -210,10 +210,8 @@ export function CustomSelect<T extends string = string>({
         disabled={disabled}
         onClick={openMenu}
         onKeyDown={handleKeyDown}
-        className={`flex h-10 w-full items-center justify-between gap-2 rounded-xl border bg-white px-3 text-left text-sm font-medium text-slate-950 transition-[border-color,box-shadow,background-color] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:text-white ${
-          open
-            ? "border-indigo-600 ring-2 ring-indigo-500/20 dark:border-indigo-500"
-            : "border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500"
+        className={`neo-surface-sm flex h-10 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-medium text-slate-950 transition-[box-shadow,border-color,background-color] focus:outline-none focus:ring-2 focus:ring-indigo-500/30 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white ${
+          open ? "ring-2 ring-indigo-500/40" : ""
         }`}
       >
         <span className={`truncate ${selected ? "" : "text-slate-400"}`}>

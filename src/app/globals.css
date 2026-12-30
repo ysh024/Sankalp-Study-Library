@@ -3,20 +3,26 @@
 
 :root {
   color-scheme: light;
-  --background: #eef2f6;
-  --foreground: #0b1220;
-  --surface: #ffffff;
-  --border-strong: #cbd5e1;
+  --background: #e6ebf2;
+  --foreground: #0f172a;
+  --surface: #e6ebf2;
+  --surface-elevated: #ecf0f6;
+  --border-strong: rgba(255, 255, 255, 0.72);
   --accent: #4f46e5;
+  --neo-shadow-dark: #c5cdd8;
+  --neo-shadow-light: #ffffff;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #070b14;
+  --background: #161b26;
   --foreground: #f1f5f9;
-  --surface: #0f172a;
-  --border-strong: #334155;
+  --surface: #161b26;
+  --surface-elevated: #1c2230;
+  --border-strong: rgba(255, 255, 255, 0.05);
   --accent: #6366f1;
+  --neo-shadow-dark: #0c0f16;
+  --neo-shadow-light: #202736;
 }
 
 @theme inline {
@@ -172,6 +178,99 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
   background: rgba(100, 116, 139, 0.95);
 }
 
+/* =====================================================================
+   Refined Hybrid Neumorphism (Soft UI with WCAG AA+ Contrast & Zero CLS)
+   ===================================================================== */
+.neo-card {
+  background: #e9eef5;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    6px 6px 14px var(--neo-shadow-dark),
+    -6px -6px 14px var(--neo-shadow-light);
+}
+.dark .neo-card {
+  background: #1a202d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    7px 7px 15px var(--neo-shadow-dark),
+    -5px -5px 13px var(--neo-shadow-light);
+}
+
+.neo-surface-sm {
+  background: #e9eef5;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    3px 3px 7px var(--neo-shadow-dark),
+    -3px -3px 7px var(--neo-shadow-light);
+}
+.dark .neo-surface-sm {
+  background: #1c2230;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    4px 4px 8px var(--neo-shadow-dark),
+    -3px -3px 7px var(--neo-shadow-light);
+}
+
+.neo-inset {
+  background: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 3px 3px 6px var(--neo-shadow-dark),
+    inset -3px -3px 6px var(--neo-shadow-light);
+}
+.dark .neo-inset {
+  background: #131822;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow:
+    inset 3px 3px 7px var(--neo-shadow-dark),
+    inset -3px -3px 6px var(--neo-shadow-light);
+}
+
+.neo-btn {
+  background: #e9eef5;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    3px 3px 7px var(--neo-shadow-dark),
+    -3px -3px 7px var(--neo-shadow-light);
+  transition: box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.neo-btn:hover {
+  box-shadow:
+    2px 2px 5px var(--neo-shadow-dark),
+    -2px -2px 5px var(--neo-shadow-light);
+}
+.neo-btn:active {
+  box-shadow:
+    inset 2px 2px 5px var(--neo-shadow-dark),
+    inset -2px -2px 5px var(--neo-shadow-light);
+}
+.dark .neo-btn {
+  background: #1c2230;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    4px 4px 8px var(--neo-shadow-dark),
+    -3px -3px 7px var(--neo-shadow-light);
+}
+.dark .neo-btn:hover {
+  background: #22293a;
+}
+.dark .neo-btn:active {
+  box-shadow:
+    inset 2px 2px 6px var(--neo-shadow-dark),
+    inset -2px -2px 5px var(--neo-shadow-light);
+}
+
+.neo-seat {
+  box-shadow:
+    3px 3px 6px rgba(176, 186, 200, 0.75),
+    -2px -2px 5px rgba(255, 255, 255, 0.92);
+}
+.dark .neo-seat {
+  box-shadow:
+    3px 3px 6px rgba(8, 11, 18, 0.8),
+    -2px -2px 5px rgba(38, 47, 66, 0.55);
+}
+
 /* Crisp black-and-white print receipt (works even when app is in Dark Mode!) */
 @media print {
   @page {
@@ -191,6 +290,14 @@ html[data-sidebar-collapsed="1"] aside[data-sidebar="main"] {
   /* When a receipt modal is open, hide the entire app/hall map and print ONLY the 1-page receipt */
   body:has(> .print-receipt-root) > :not(.print-receipt-root) {
     display: none !important;
+  }
+
+  .neo-card,
+  .neo-surface-sm,
+  .neo-inset,
+  .neo-btn,
+  .neo-seat {
+    box-shadow: none !important;
   }
 
   .print-receipt-root {

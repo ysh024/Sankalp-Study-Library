@@ -87,7 +87,7 @@ export default function AttendancePage() {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         {/* One-tap Attendance List */}
-        <section className="rounded-2xl border border-slate-300/80 bg-white p-5 shadow-sm xl:col-span-2 dark:border-slate-700 dark:bg-slate-900">
+        <section className="neo-card rounded-2xl p-5 xl:col-span-2">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Quick Check-In / Check-Out</h2>
             <div className="relative w-full sm:w-64">

@@ -136,7 +136,7 @@ function SeatInspectorBar({ defaultHint }: { defaultHint: string }) {
   return (
     <div
       style={{ contain: "layout style" }}
-      className="mt-3 hidden h-10 items-center justify-between gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs md:flex dark:border-slate-800 dark:bg-slate-950/70"
+      className="neo-inset mt-3 hidden h-10 items-center justify-between gap-3 overflow-hidden rounded-xl px-3.5 text-xs md:flex"
     >
       {info && meta ? (
         <>
@@ -229,7 +229,7 @@ const SeatTile = React.memo(function SeatTile({
       onFocus={onHover}
       onBlur={onLeave}
       style={{ contain: "layout style" }}
-      className={`group relative flex flex-col items-center justify-between overflow-hidden text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[background-color,border-color,opacity] duration-150 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${shape} ${
+      className={`neo-seat group relative flex flex-col items-center justify-between overflow-hidden text-center transition-[background-color,border-color,opacity] duration-150 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${shape} ${
         zoom
           ? "h-[78px] w-[70px] shrink-0 px-1.5 py-2"
           : "h-[68px] w-full min-w-0 px-0.5 py-2 md:h-[64px] 2xl:h-[74px]"
@@ -374,7 +374,7 @@ export function HallMapView() {
     const tot = items.filter((s) => s.state !== "disabled").length;
     const pct = tot > 0 ? Math.round((occ / tot) * 100) : 0;
     return (
-      <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-1.5 py-1.5 text-center dark:border-slate-700 dark:bg-slate-800/80">
+      <div className="neo-surface-sm flex w-14 shrink-0 flex-col items-center justify-center rounded-xl px-1.5 py-1.5 text-center">
         <span className="text-xs font-bold leading-none text-slate-900 dark:text-white">Row {row}</span>
         <span className="mt-1 inline-block min-w-[32px] text-[9px] font-semibold leading-none text-blue-700 tabular-nums dark:text-blue-400">
           {occ}/{tot}
@@ -464,7 +464,7 @@ export function HallMapView() {
   return (
     <div className="space-y-4">
       {/* Clean Minimal Control Strip */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900">
+      <div className="neo-card flex flex-col gap-3 rounded-2xl p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-white">
@@ -550,7 +550,7 @@ export function HallMapView() {
       </div>
 
       {/* Clean Single-Frame Hall Blueprint (Reversed: D on top → Middle Table C/B → A + Door on bottom) */}
-      <div className="min-h-[470px] rounded-2xl border border-slate-300 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-700 dark:bg-slate-900">
+      <div className="neo-card min-h-[470px] rounded-2xl p-4 sm:p-5">
         {!zoom ? (
           <>
             <div className="hidden md:block" onKeyDown={handleGridKeyDown}>
